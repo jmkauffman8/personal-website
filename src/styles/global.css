@@ -1,0 +1,244 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* Website design system */
+:root {
+    --background: #f7f5ee;
+    --surface: #fdfcf8;
+    --forest: #263c32;
+    --sage: #e4e8dd;
+    --sand: #ebdcc8;
+    --ink: #202820;
+    --muted: #737a71;
+    --border: #d9dcd2;
+
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --radius: 18px;
+    --max-width: 1200px;
+}
+
+/* Basic browser reset */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2 {
+    font-family: var(--font-heading);
+    line-height: 1.15;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--forest);
+    color: white;
+}
+
+/* Shared page container */
+.container {
+    width: min(var(--max-width), calc(100% - 48px));
+    margin-inline: auto;
+}
+
+/* Small technical section labels */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* Reusable portfolio cards */
+.card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(38, 60, 50, 0.06);
+}
+
+/* Reusable outlined links */
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.button:hover {
+    background: var(--forest);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition: none !important;
+    }
+}
+
+/* Dark mode color palette */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #181e1a;
+    --surface: #222a24;
+    --forest: #d5e1d2;
+    --sage: #303c32;
+    --sand: #3c352b;
+    --ink: #e4e8dd;
+    --muted: #a8b3a5;
+    --border: #354039;
+}
+
+/* Dark mode card adjustments */
+html[data-theme="dark"] .featured {
+    background: #2c4537;
+    color: #f7f5ee;
+    border-color: #3b5545;
+}
+
+html[data-theme="dark"] .experience .eyebrow,
+html[data-theme="dark"] .exploring .eyebrow,
+html[data-theme="dark"] .job span,
+html[data-theme="dark"] .small-note {
+    color: #c5bba8;
+}
+
+html[data-theme="dark"] .job {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .button:hover {
+    background: #d5e1d2;
+    color: #181e1a;
+}
+
+/* Theme toggle */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--forest);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--sage);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.theme-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+.theme-toggle .sun {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .sun {
+    display: block;
+}
+
+html[data-theme="dark"] .theme-toggle .moon {
+    display: none;
+}
+
+/* Subtle entrance animations */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .intro {
+        animation: fade-up 0.6s ease both;
+    }
+
+    .portrait {
+        animation: fade-up 0.6s ease 0.1s both;
+    }
+
+    .bento-grid {
+        animation: fade-up 0.6s ease 0.2s both;
+    }
+}

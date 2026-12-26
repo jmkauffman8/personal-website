@@ -1,16 +1,516 @@
+
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const experience = [
+    {
+        company: "Houston Rockets",
+        role: "Senior CRM Business Analyst",
+        dates: "2024 — Present"
+    },
+    {
+        company: "Houston Astros",
+        role: "Business Analyst",
+        dates: "2023"
+    },
+    {
+        company: "Lucra Sports",
+        role: "Data Science Intern",
+        dates: "2022"
+    },
+    {
+        company: "Machete Group",
+        role: "Business Analyst Intern",
+        dates: "2021"
+    },
+];
+
+const interests = [
+    "Classical music & violin",
+    "Marathon running",
+    "Language learning",
+    "Community volunteering"
+];
+
+const github = "https://github.com/jmkauffman8";
+const nbaProject = `${github}/nba-agent-efficiency`;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+
+    <!-- Personal introduction -->
+    <section class="intro-grid" id="about">
+
+        <div class="intro">
+            <p class="eyebrow">01 / Hello, world</p>
+
+            <h1>Jacob Kauffman<span>.</span></h1>
+
+            <h2>Data scientist & analyst.</h2>
+
+            <p class="bio">
+                Exploring the intersection of data, sports,
+                technology, and the world around us.
+                Currently working with the Houston Rockets
+                and pursuing a master's in data science
+                at UT Austin.
+            </p>
+
+            <p class="location">
+                <span class="status-dot"></span>
+                Based in Houston, Texas
+            </p>
+
+            <div class="social-links">
+                <a class="button"
+                   href={github}
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+                <a class="button" href="#work">
+                    Explore my work ↓
+                </a>
+            </div>
+        </div>
+
+        <div class="portrait">
+            <img
+                src="/images/jacob_headshot.png"
+                alt="Jacob Kauffman"
+                class="headshot"
+            />
+        </div>
+
+    </section>
+
+    <!-- Main portfolio grid -->
+    <section class="bento-grid" id="work"
+             aria-label="Portfolio">
+
+        <!-- Featured research -->
+        <article class="card featured">
+            <p class="eyebrow">02 / Featured research</p>
+
+            <h2>The economics of NBA representation.</h2>
+
+            <p class="project-description">
+                Evaluating NBA agent efficiency using
+                machine learning, player performance data,
+                and contract valuation.
+            </p>
+
+            <div class="research-visual">
+                <div class="research-title">
+                    <span>NBA AGENT EFFICIENCY</span>
+                    <span>2026</span>
+                </div>
+
+                <div class="research-equation">
+                    Actual − Expected
+                </div>
+
+                <p>Measuring contract value above expectation.</p>
+            </div>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Machine Learning</span>
+                <span>Sports Economics</span>
+            </div>
+
+            <a class="project-link"
+               href={nbaProject}
+               target="_blank"
+               rel="noopener noreferrer">
+                Explore the research ↗
+            </a>
+        </article>
+
+        <!-- Professional experience -->
+        <article class="card experience" id="experience">
+            <p class="eyebrow">03 / Experience</p>
+
+            <h2>Where I've worked.</h2>
+
+            <div class="experience-list">
+                {experience.map(job => (
+                    <div class="job">
+                        <h3>{job.company}</h3>
+                        <p>{job.role}</p>
+                        <span>{job.dates}</span>
+                    </div>
+                ))}
+            </div>
+        </article>
+
+        <!-- Education -->
+        <article class="card education">
+            <p class="eyebrow">04 / Education</p>
+
+            <h2>Always learning.</h2>
+
+            <div class="school">
+                <h3>UT Austin</h3>
+                <p>M.S. in Data Science</p>
+            </div>
+
+            <div class="school">
+                <h3>Rice University</h3>
+                <p>Economics & Sport Management</p>
+            </div>
+        </article>
+
+        <!-- Future research -->
+        <article class="card exploring">
+            <p class="eyebrow">05 / Currently exploring</p>
+
+            <h2>Houston, through data.</h2>
+
+            <p>
+                Using publicly available data to better
+                understand the city I call home.
+            </p>
+
+            <span class="small-note">
+                A research idea / 2026
+            </span>
+        </article>
+
+        <!-- Personal interests -->
+        <article class="card personal">
+            <p class="eyebrow">06 / Beyond data</p>
+
+            <h2>Outside the office.</h2>
+
+            <ul>
+                {interests.map(interest => (
+                    <li>{interest}</li>
+                ))}
+            </ul>
+        </article>
+
+    </section>
+
+</BaseLayout>
+
+<style>
+    /* Introduction */
+
+    .intro-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+        align-items: center;
+        padding-block: 56px 40px;
+    }
+
+    .intro h1 {
+        font-size: clamp(44px, 5.5vw, 76px);
+        letter-spacing: -0.045em;
+        color: var(--forest);
+        margin-block: 16px 12px;
+    }
+
+    .intro h1 span {
+        color: #9b9f83;
+    }
+
+    .intro h2 {
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 400;
+        color: var(--forest);
+    }
+
+    .bio {
+        max-width: 580px;
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    .location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        background: #76906c;
+        border-radius: 50%;
+    }
+
+    .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    /* Portrait */
+
+    .portrait {
+        aspect-ratio: 1.15;
+        border-radius: var(--radius);
+        background: var(--sage);
+        overflow: hidden;
+    }
+
+    .portrait-placeholder {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        color: var(--forest);
+    }
+
+    .portrait-placeholder span {
+        font-family: var(--font-heading);
+        font-size: 90px;
+        line-height: 1.2;
+    }
+
+    .portrait-placeholder p {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        opacity: 0.65;
+    }
+
+    /* Bento grid */
+
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .card h2 {
+        font-size: 27px;
+        font-weight: 500;
+        margin-block: 14px 20px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    /* Featured project */
+
+    .featured {
+        grid-column: span 2;
+        background: var(--forest);
+        color: var(--background);
+        border-color: var(--forest);
+    }
+
+    .featured .eyebrow {
+        color: #bdcbb9;
+    }
+
+    .featured h2 {
+        font-size: clamp(28px, 3.5vw, 42px);
+        max-width: 500px;
+    }
+
+    .project-description {
+        max-width: 500px;
+        color: #d1dbce;
+        font-size: 14px;
+    }
+
+    .research-visual {
+        padding: 24px;
+        margin-block: 24px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+    }
+
+    .research-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: #bdcbb9;
+    }
+
+    .research-equation {
+        font-family: var(--font-heading);
+        font-size: clamp(24px, 3.5vw, 40px);
+        color: #e8dfc7;
+        padding-block: 20px 10px;
+    }
+
+    .research-visual p {
+        font-size: 12px;
+        color: #bdcbb9;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .tags span {
+        padding: 4px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 5px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: #d1dbce;
+    }
+
+    .project-link {
+        display: inline-block;
+        margin-top: 24px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .project-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+
+    /* Experience */
+
+    .experience {
+        background: var(--sand);
+        border-color: transparent;
+    }
+
+    .experience .eyebrow,
+    .exploring .eyebrow {
+        color: #596354;
+    }
+
+    .job {
+        padding-block: 16px;
+        border-bottom: 1px solid rgba(38, 60, 50, 0.15);
+    }
+
+    .job:first-child {
+        padding-top: 0;
+    }
+
+    .job:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .job p,
+    .school p {
+        font-size: 13px;
+        margin-top: 3px;
+    }
+
+    .job span {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: #62665b;
+    }
+
+    /* Education */
+
+    .school + .school {
+        border-top: 1px solid var(--border);
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    /* Current research */
+
+    .exploring {
+        background: var(--sage);
+        border-color: transparent;
+    }
+
+    .exploring p:not(.eyebrow) {
+        font-size: 13px;
+    }
+
+    .small-note {
+        display: inline-block;
+        margin-top: 20px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: #596354;
+    }
+
+    /* Personal interests */
+
+    .personal ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .personal li {
+        padding-block: 5px;
+        font-size: 13px;
+    }
+
+    .personal li::before {
+        content: "↳";
+        margin-right: 10px;
+        color: #7c8b73;
+    }
+
+    /* Tablet layout */
+
+    @media (max-width: 900px) {
+        .bento-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .featured {
+            grid-column: span 2;
+        }
+
+        .intro-grid {
+            grid-template-columns: 1.5fr 1fr;
+        }
+    }
+
+    /* Mobile layout */
+
+    @media (max-width: 600px) {
+        .intro-grid {
+            grid-template-columns: 1fr;
+            padding-block: 36px 28px;
+        }
+
+        .portrait {
+            max-width: 320px;
+        }
+
+        .bento-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .featured {
+            grid-column: span 1;
+        }
+    }
+.headshot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    transform: scale(1.30);
+    transform-origin: 45% 25%;
+}
+
+</style>
