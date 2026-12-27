@@ -1,6 +1,7 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 const experience = [
     {
@@ -33,10 +34,21 @@ const interests = [
 ];
 
 const github = "https://github.com/jmkauffman8";
+
+// Add only contact information you are comfortable publishing.
+// Empty values hide the corresponding links; no placeholder links appear.
+const linkedin = (import.meta.env.PUBLIC_LINKEDIN_URL ?? "").trim();
+const email = (import.meta.env.PUBLIC_CONTACT_EMAIL ?? "").trim();
+// The résumé link appears automatically when you add public/resume.pdf.
+const hasResume = existsSync(resolve(process.cwd(), "public", "resume.pdf"));
 const nbaProject = `${github}/nba-agent-efficiency`;
+const big12Project = `${github}/big12-midrange-analysis`;
 ---
 
-<BaseLayout>
+<BaseLayout
+    title="Jacob Kauffman | Data Science & Analytics"
+    description="Jacob Kauffman is a Houston-based data scientist and analyst. Explore independent research in machine learning, sports economics, and statistical modeling."
+>
 
     <!-- Personal introduction -->
     <section class="intro-grid" id="about">
@@ -68,9 +80,10 @@ const nbaProject = `${github}/nba-agent-efficiency`;
                    rel="noopener noreferrer">
                     GitHub ↗
                 </a>
-                <a class="button" href="#work">
-                    Explore my work ↓
-                </a>
+                {linkedin && <a class="button" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
+                {hasResume && <a class="button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>}
+                {email && <a class="button" href={`mailto:${email}`}>Email ↗</a>}
+                <a class="button" href="#work">Explore my work ↓</a>
             </div>
         </div>
 
@@ -88,43 +101,50 @@ const nbaProject = `${github}/nba-agent-efficiency`;
     <section class="bento-grid" id="work"
              aria-label="Portfolio">
 
-        <!-- Featured research -->
+        <!-- Selected research -->
         <article class="card featured">
-            <p class="eyebrow">02 / Featured research</p>
-
-            <h2>The economics of NBA representation.</h2>
-
-            <p class="project-description">
-                Evaluating NBA agent efficiency using
-                machine learning, player performance data,
-                and contract valuation.
-            </p>
-
-            <div class="research-visual">
-                <div class="research-title">
-                    <span>NBA AGENT EFFICIENCY</span>
-                    <span>2026</span>
-                </div>
-
-                <div class="research-equation">
-                    Actual − Expected
-                </div>
-
-                <p>Measuring contract value above expectation.</p>
+            <p class="eyebrow">02 / Selected research</p>
+            <h2>Exploring sports through data.</h2>
+            <div class="research-projects">
+                <section class="research-project nba-research">
+                    <div class="research-copy">
+                        <h3>The economics of NBA representation.</h3>
+                        <p class="project-description">Estimating NBA contract value using machine learning and evaluating agent performance relative to market expectations.</p>
+                        <p class="research-period">2021–2026 · 750 valuations · 33 agents · 15 agencies</p>
+                        <p class="research-takeaway"><strong>+$1.92M</strong><span>Average annual salary above model expectations for Aaron Mintz's listed portfolio; no agent or agency result remained statistically significant after multiple-comparison correction.</span></p>
+                        <div class="tags"><span>XGBoost</span><span>Empirical Bayes</span><span>Sports Economics</span></div>
+                        <a class="project-link" href={nbaProject} target="_blank" rel="noopener noreferrer">Explore the research ↗</a>
+                    </div>
+                    <div class="research-gallery">
+                        <figure>
+                            <a href="/images/nba-agent-efficiency/expanded_agent_salary_leaderboard.png" target="_blank" rel="noopener noreferrer" data-chart-preview>
+                                <span class="expand-chart" aria-hidden="true">⤢</span>
+                                <img src="/images/nba-agent-efficiency/expanded_agent_salary_leaderboard.png" alt="NBA agent salary leaderboard" loading="lazy" decoding="async" />
+                            </a>
+                            <figcaption>Agent salary premiums · Click to enlarge</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section class="research-project">
+                    <div class="research-copy">
+                        <h3>Rethinking the midrange in college basketball.</h3>
+                        <p class="project-description">Examining Big 12 shot efficiency, selection bias, and counterfactual shot selection to understand the value of the midrange.</p>
+                        <p class="research-takeaway"><strong>+1.41–1.55</strong><span>Modeled field goal points per eligible Baylor game under a constrained shot-reallocation scenario.</span></p>
+                        <div class="tags"><span>Statistical Inference</span><span>Optimization</span></div>
+                        <a class="project-link" href={big12Project} target="_blank" rel="noopener noreferrer">Explore the research ↗</a>
+                    </div>
+                    <div class="research-gallery">
+                        <figure>
+                            <a href="/images/big12-midrange-analysis/03_baylor_scenario.png" target="_blank" rel="noopener noreferrer" data-chart-preview>
+                                <span class="expand-chart" aria-hidden="true">⤢</span>
+                                <img src="/images/big12-midrange-analysis/03_baylor_scenario.png" alt="Baylor observed versus hypothetical shot mix and sensitivity to harder replacement shots" loading="lazy" decoding="async" />
+                            </a>
+                            <figcaption>Baylor counterfactual shot selection · Click to enlarge</figcaption>
+                        </figure>
+                    </div>
+                </section>
             </div>
-
-            <div class="tags">
-                <span>Python</span>
-                <span>Machine Learning</span>
-                <span>Sports Economics</span>
-            </div>
-
-            <a class="project-link"
-               href={nbaProject}
-               target="_blank"
-               rel="noopener noreferrer">
-                Explore the research ↗
-            </a>
+            <p class="gallery-note">Contract residuals are descriptive; Baylor's scenario is conditional, not a causal estimate.</p>
         </article>
 
         <!-- Professional experience -->
@@ -153,11 +173,20 @@ const nbaProject = `${github}/nba-agent-efficiency`;
             <div class="school">
                 <h3>UT Austin</h3>
                 <p>M.S. in Data Science</p>
+                <span class="school-detail">4.0 graduate GPA</span>
             </div>
 
             <div class="school">
                 <h3>Rice University</h3>
                 <p>Economics & Sport Management</p>
+                <span class="school-detail">Sport Analytics · Class of 2023</span>
+            </div>
+            <div class="awards">
+                <h3>Recognition</h3>
+                <ul>
+                    <li>2023 National Collegiate Sport Analytics Championship — winner</li>
+                    <li>2023 Jimmy Disch Sport Analytics Award — winner</li>
+                </ul>
             </div>
         </article>
 
@@ -192,7 +221,54 @@ const nbaProject = `${github}/nba-agent-efficiency`;
 
     </section>
 
+    <!-- Contact area above the shared site footer -->
+    <section class="contact-panel" id="contact" aria-labelledby="contact-heading">
+        <div>
+            <h2 id="contact-heading">Let's connect.</h2>
+            <p>I'm interested in data science, research, and new opportunities.</p>
+        </div>
+        <nav aria-label="Contact links" class="contact-links">
+            {email && <a href={`mailto:${email}`}>Email ↗</a>}
+            {linkedin && <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
+            <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            {hasResume && <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>}
+        </nav>
+    </section>
+
+    <dialog class="chart-lightbox" aria-label="Expanded research visualization">
+        <div class="lightbox-toolbar">
+            <a class="lightbox-original" target="_blank" rel="noopener noreferrer">Open original ↗</a>
+            <button type="button" class="lightbox-close" aria-label="Close visualization" autofocus>Close ×</button>
+        </div>
+        <div class="lightbox-image-wrap"><img class="lightbox-image" alt="" /></div>
+    </dialog>
 </BaseLayout>
+
+<script>
+    const dialog = document.querySelector<HTMLDialogElement>('.chart-lightbox');
+    const image = dialog?.querySelector<HTMLImageElement>('.lightbox-image');
+    const original = dialog?.querySelector<HTMLAnchorElement>('.lightbox-original');
+    let trigger: HTMLAnchorElement | null = null;
+
+    if (dialog && image && original) {
+        document.querySelectorAll<HTMLAnchorElement>('[data-chart-preview]').forEach(link => {
+            link.addEventListener('click', event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                trigger = link;
+                image.src = link.href;
+                image.alt = link.querySelector('img')?.alt ?? '';
+                original.href = link.href;
+                dialog.showModal();
+            });
+        });
+        dialog.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => trigger?.focus());
+    }
+</script>
 
 <style>
     /* Introduction */
@@ -306,9 +382,9 @@ const nbaProject = `${github}/nba-agent-efficiency`;
 
     .featured {
         grid-column: span 2;
-        background: var(--forest);
-        color: var(--background);
-        border-color: var(--forest);
+        background: #263c32;
+        color: #f7f5ee;
+        border-color: #263c32;
     }
 
     .featured .eyebrow {
@@ -326,32 +402,49 @@ const nbaProject = `${github}/nba-agent-efficiency`;
         font-size: 14px;
     }
 
-    .research-visual {
-        padding: 24px;
-        margin-block: 24px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
+    .research-gallery {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        margin-block: 18px 8px;
     }
 
-    .research-title {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        font-family: var(--font-mono);
-        font-size: 10px;
-        color: #bdcbb9;
+    .research-gallery figure {
+        margin: 0;
+        min-width: 0;
     }
 
-    .research-equation {
-        font-family: var(--font-heading);
-        font-size: clamp(24px, 3.5vw, 40px);
-        color: #e8dfc7;
-        padding-block: 20px 10px;
+    .research-gallery a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 0.2s ease;
+}
+
+.research-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+    .research-gallery figcaption {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #d1dbce;
     }
 
-    .research-visual p {
-        font-size: 12px;
+    .gallery-note {
+        margin-bottom: 20px;
+        font-size: 11px;
         color: #bdcbb9;
     }
 
@@ -385,6 +478,7 @@ const nbaProject = `${github}/nba-agent-efficiency`;
     /* Experience */
 
     .experience {
+        align-self: start;
         background: var(--sand);
         border-color: transparent;
     }
@@ -468,6 +562,27 @@ const nbaProject = `${github}/nba-agent-efficiency`;
         color: #7c8b73;
     }
 
+
+    .research-period { font-size: 10px; color: #bdcbb9; margin-top: 8px; font-family: var(--font-mono); }
+    .expand-chart {
+        position: absolute; top: 10px; right: 10px; z-index: 1;
+        display: grid; place-items: center; width: 30px; height: 30px;
+        background: #23392f; color: #fff; border: 1px solid #83958a;
+        border-radius: 6px; font-size: 19px;
+    }
+    .research-gallery a:hover, .research-gallery a:focus-visible { border-color: #e9e3cf; }
+    .chart-lightbox {
+        position: fixed; inset: 0; margin: auto; padding: 12px;
+        width: max-content; max-width: 96vw; max-height: 94dvh;
+        background: #23392f; color: #f5f3ea; border: 1px solid #83958a;
+        border-radius: 12px; overflow: auto;
+    }
+    .chart-lightbox::backdrop { background: rgba(0,0,0,.82); }
+    .lightbox-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-bottom: 10px; font-size: 13px; }
+    .lightbox-close { cursor: pointer; background: transparent; color: inherit; border: 1px solid #83958a; border-radius: 6px; padding: 6px 12px; font: inherit; }
+    .lightbox-image { display: block; width: auto; height: auto; max-width: 90vw; max-height: 82dvh; object-fit: contain; margin: auto; }
+    :global(body:has(.chart-lightbox[open])) { overflow: hidden; }
+
     /* Tablet layout */
 
     @media (max-width: 900px) {
@@ -487,6 +602,17 @@ const nbaProject = `${github}/nba-agent-efficiency`;
     /* Mobile layout */
 
     @media (max-width: 600px) {
+        .research-gallery {
+            grid-template-columns: 1fr;
+        }
+
+        .research-gallery a {
+            height: auto;
+            padding: 6px;
+        }
+
+        .research-gallery img { height: auto; }
+
         .intro-grid {
             grid-template-columns: 1fr;
             padding-block: 36px 28px;
@@ -513,4 +639,80 @@ const nbaProject = `${github}/nba-agent-efficiency`;
     transform-origin: 45% 25%;
 }
 
+    /* Compact research rows */
+    .research-projects { display: grid; gap: 18px; }
+    .research-project {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 18px;
+    }
+    .research-project + .research-project {
+        border-top: 1px solid rgba(255,255,255,.18);
+        padding-top: 18px;
+    }
+    .card .research-copy h3 { font-size: 19px; line-height: 1.3; margin-bottom: 8px; }
+    .research-copy .tags { margin-top: 12px; }
+    .research-copy .project-link { margin-top: 12px; }
+    .research-project .research-gallery { margin: 0; }
+    .research-project .research-gallery a { height: clamp(185px, 19vw, 230px); padding: 4px; }
+    .research-project .research-gallery img { width: 100%; height: 100%; object-fit: contain; }
+    .nba-research .research-gallery a { background: #131927; }
+    .featured .gallery-note { margin: 14px 0 0; }
+    .experience { align-self: stretch; }
+    .research-takeaway {
+        border-left: 2px solid #a9b49b;
+        padding-left: 10px;
+        margin-top: 12px;
+    }
+    .research-takeaway strong {
+        display: block;
+        color: #e9dfc7;
+        font-family: var(--font-heading);
+        font-size: 23px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+    .research-takeaway span {
+        display: block;
+        margin-top: 4px;
+        color: #d1dbce;
+        font-size: 11px;
+        line-height: 1.55;
+    }
+    .school-detail {
+        display: block;
+        margin-top: 5px;
+        font-size: 11px;
+        color: var(--muted);
+        font-family: var(--font-mono);
+    }
+    .awards {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+    }
+    .awards ul { margin: 8px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.55; }
+    .awards li + li { margin-top: 7px; }
+    .contact-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 28px 0 4px;
+        margin-top: 32px;
+        border-top: 1px solid var(--border);
+    }
+    .contact-panel h2 { color: var(--forest); font-size: 28px; font-weight: 500; }
+    .contact-panel p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; font-weight: 500; }
+    .contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 600px) {
+        .contact-panel { align-items: flex-start; flex-direction: column; gap: 14px; }
+    }
+    @media (max-width: 600px) {
+        .research-project { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .research-project .research-gallery a { height: auto; min-height: 160px; max-height: 240px; }
+        .research-project .research-gallery img { height: auto; max-height: 230px; }
+    }
 </style>
