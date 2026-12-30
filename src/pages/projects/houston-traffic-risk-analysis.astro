@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const images = "/images/houston-traffic-risk-analysis";
+const github = "https://github.com/jmkauffman8/houston-traffic-risk-analysis";
+---
+
+<BaseLayout
+    title="Houston Traffic Risk Analysis | Jacob Kauffman"
+    description="A statistical and geospatial analysis of rear-end collisions across the Houston metropolitan region."
+>
+    <article class="research-page">
+        <a class="back-link" href="/#work">← Back to research</a>
+
+        <header class="research-header">
+            <p class="eyebrow">Independent research · Transportation analytics</p>
+            <h1>Houston Traffic Risk Analysis.</h1>
+
+            <p class="lede">
+                After experiencing two rear-end collisions within two weeks,
+                I wanted to understand where and when these collisions occur
+                across the city I call home.
+            </p>
+
+            <a href={github} target="_blank" rel="noopener noreferrer">
+                View GitHub repository ↗
+            </a>
+        </header>
+
+        <div class="metrics">
+            <div>
+                <strong>1.73M</strong>
+                <span>Reported crash records</span>
+            </div>
+            <div>
+                <strong>231</strong>
+                <span>Modeled roadway corridors</span>
+            </div>
+            <div>
+                <strong>2016–2025</strong>
+                <span>Historical crash records</span>
+            </div>
+        </div>
+
+        <section class="research-section">
+            <div class="section-heading">
+                <h2>Explore the network.</h2>
+                <a href="/maps/houston_traffic_explorer.html"
+                   target="_blank" rel="noopener noreferrer">
+                    Full-screen map ↗
+                </a>
+            </div>
+
+            <p>
+                Compare exposure-adjusted crash rates and absolute crash
+                counts across Houston's mainlane corridors. Select a roadway
+                to explore its estimated rate, traffic exposure, and uncertainty.
+            </p>
+
+            <iframe
+                id="houston-map"
+                src="/maps/houston_traffic_explorer.html"
+                title="Interactive Houston roadway crash rate explorer"
+                loading="lazy"
+            ></iframe>
+        </section>
+
+        <section class="research-section">
+            <h2>When do crashes occur?</h2>
+            <p>
+                Friday between 5 and 6 PM was the highest-frequency time slot,
+                averaging 5.10 recorded rear-end crashes per clock hour
+                across eligible mainlane corridors.
+            </p>
+
+            <figure>
+                <a href={`${images}/weekly_rear_end_patterns.png`}
+                   target="_blank" rel="noopener noreferrer">
+                    <img
+                        src={`${images}/weekly_rear_end_patterns.png`}
+                        alt="Rear-end crash frequency by weekday and hour"
+                        loading="lazy"
+                    />
+                </a>
+                <figcaption>
+                    Crash frequency per clock hour, rather than risk per mile traveled.
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="research-section">
+            <h2>Does rainfall matter?</h2>
+            <p>
+                Widespread rainfall was associated with 22.6% higher hourly
+                rear-end crash frequency before adjustment. Accounting
+                for hour of the week, month, and year reduced the
+                estimated association to 9.8%.
+            </p>
+
+            <figure>
+                <a href={`${images}/adjusted_rainfall_association.png`}
+                   target="_blank" rel="noopener noreferrer">
+                    <img
+                        src={`${images}/adjusted_rainfall_association.png`}
+                        alt="Unadjusted and calendar-adjusted rainfall associations"
+                        loading="lazy"
+                    />
+                </a>
+                <figcaption>
+                    Observational Poisson regression estimates with
+                    week-clustered 95% confidence intervals.
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="research-section methodology">
+            <h2>Behind the research.</h2>
+            <p>
+                The analysis combines geospatial crash matching, historical
+                traffic exposure reconciliation, empirical Bayes estimation,
+                sensitivity analysis, Poisson regression, and chronological
+                predictive model evaluation.
+            </p>
+            <p>
+                Exposure-adjusted estimates cover eligible corridor-years
+                within 2017–2024. Hourly traffic volumes were unavailable,
+                so temporal and weather analyses measure crash frequency
+                rather than per-mile collision risk.
+            </p>
+
+            <a href={`${github}/blob/main/results/summary/research_summary.md`}
+               target="_blank" rel="noopener noreferrer">
+                Read the complete research summary ↗
+            </a>
+        </section>
+    </article>
+</BaseLayout>
+
+<script>
+    const frame = document.querySelector<HTMLIFrameElement>("#houston-map");
+
+    let observer: ResizeObserver | undefined;
+
+    function resizeMap() {
+        const shell = frame?.contentDocument?.querySelector(".shell");
+
+        if (!frame || !shell) return;
+
+        observer?.disconnect();
+
+        const fit = () => {
+            frame.style.height = `${Math.ceil(shell.getBoundingClientRect().height) + 4}px`;
+        };
+
+        observer = new ResizeObserver(fit);
+        observer.observe(shell);
+        fit();
+    }
+
+    frame?.addEventListener("load", resizeMap);
+</script>
+
+<style>
+    .research-page { padding-block: 38px 60px; }
+
+    .back-link { font-size: 13px; color: var(--muted); }
+
+    .research-header { padding-block: 32px; }
+
+    h1 {
+        font-size: clamp(38px, 6vw, 64px);
+        color: var(--forest);
+        letter-spacing: -.04em;
+        margin-block: 12px 20px;
+    }
+
+    .lede {
+        max-width: 720px;
+        font-size: 17px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    a { font-size: 13px; font-weight: 500; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 24px;
+        background: var(--sage);
+        border-radius: 12px;
+    }
+
+    .metrics strong {
+        display: block;
+        color: var(--forest);
+        font-size: clamp(23px, 3vw, 36px);
+        font-weight: 600;
+    }
+
+    .metrics span {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 5px;
+    }
+
+    .research-section {
+        margin-top: 44px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .research-section h2 {
+        font-size: 29px;
+        color: var(--forest);
+        font-weight: 500;
+        margin-bottom: 12px;
+    }
+
+    .research-section p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 800px;
+        margin-bottom: 18px;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 990px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    figure {
+        margin: 20px 0 0;
+        padding: 12px;
+        background: #FAFAF7;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
+
+    figcaption {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 12px 5px 2px;
+    }
+
+    .methodology { border-bottom: none; }
+
+    @media (max-width: 600px) {
+        .metrics { grid-template-columns: 1fr; }
+        iframe { height: 1450px; }
+        .research-section h2 { font-size: 25px; }
+    }
+</style>

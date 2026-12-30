@@ -47,7 +47,7 @@ const big12Project = `${github}/big12-midrange-analysis`;
 
 <BaseLayout
     title="Jacob Kauffman | Data Science & Analytics"
-    description="Jacob Kauffman is a Houston-based data scientist and analyst. Explore independent research in machine learning, sports economics, and statistical modeling."
+    description="Jacob Kauffman is a Houston-based data scientist and analyst. Explore independent research in machine learning, geospatial analytics, and statistical modeling."
 >
 
     <!-- Personal introduction -->
@@ -61,8 +61,7 @@ const big12Project = `${github}/big12-midrange-analysis`;
             <h2>Data scientist & analyst.</h2>
 
             <p class="bio">
-                Exploring the intersection of data, sports,
-                technology, and the world around us.
+                Exploring the world through statistics, machine learning, and imperfect data.
                 Currently working with the Houston Rockets
                 and pursuing a master's in data science
                 at UT Austin.
@@ -101,50 +100,63 @@ const big12Project = `${github}/big12-midrange-analysis`;
     <section class="bento-grid" id="work"
              aria-label="Portfolio">
 
+        
         <!-- Selected research -->
-        <article class="card featured">
-            <p class="eyebrow">02 / Selected research</p>
-            <h2>Exploring sports through data.</h2>
-            <div class="research-projects">
-                <section class="research-project nba-research">
-                    <div class="research-copy">
-                        <h3>The economics of NBA representation.</h3>
-                        <p class="project-description">Estimating NBA contract value using machine learning and evaluating agent performance relative to market expectations.</p>
-                        <p class="research-period">2021–2026 · 750 valuations · 33 agents · 15 agencies</p>
-                        <p class="research-takeaway"><strong>+$1.92M</strong><span>Average annual salary above model expectations for Aaron Mintz's listed portfolio.</span></p>
-                        <div class="tags"><span>XGBoost</span><span>Empirical Bayes</span><span>Sports Economics</span></div>
-                        <a class="project-link" href={nbaProject} target="_blank" rel="noopener noreferrer">Explore the research ↗</a>
-                    </div>
-                    <div class="research-gallery">
-                        <figure>
-                            <a href="/images/nba-agent-efficiency/expanded_agent_salary_leaderboard.png" target="_blank" rel="noopener noreferrer" data-chart-preview>
-                                <span class="expand-chart" aria-hidden="true">⤢</span>
-                                <img src="/images/nba-agent-efficiency/expanded_agent_salary_leaderboard.png" alt="NBA agent salary leaderboard" loading="lazy" decoding="async" />
-                            </a>
-                            <figcaption>Agent salary premiums · Click to enlarge</figcaption>
-                        </figure>
-                    </div>
-                </section>
-                <section class="research-project">
-                    <div class="research-copy">
-                        <h3>Rethinking the midrange in college basketball.</h3>
-                        <p class="project-description">Examining Big 12 shot efficiency, selection bias, and counterfactual shot selection to understand the value of the midrange.</p>
-                        <p class="research-takeaway"><strong>+1.41–1.55</strong><span>Modeled field goal points per eligible Baylor game under a constrained shot-reallocation scenario.</span></p>
-                        <div class="tags"><span>Statistical Inference</span><span>Optimization</span></div>
-                        <a class="project-link" href={big12Project} target="_blank" rel="noopener noreferrer">Explore the research ↗</a>
-                    </div>
-                    <div class="research-gallery">
-                        <figure>
-                            <a href="/images/big12-midrange-analysis/03_baylor_scenario.png" target="_blank" rel="noopener noreferrer" data-chart-preview>
-                                <span class="expand-chart" aria-hidden="true">⤢</span>
-                                <img src="/images/big12-midrange-analysis/03_baylor_scenario.png" alt="Baylor observed versus hypothetical shot mix and sensitivity to harder replacement shots" loading="lazy" decoding="async" />
-                            </a>
-                            <figcaption>Baylor counterfactual shot selection · Click to enlarge</figcaption>
-                        </figure>
-                    </div>
-                </section>
+        <article class="card featured houston-featured">
+            <p class="eyebrow">02 / Featured research</p>
+
+            <h2>Understanding Houston through data.</h2>
+
+            <p class="project-description">
+                A statistical and geospatial investigation of rear-end
+                collisions across the Houston metropolitan region,
+                combining historical crash records, roadway geometry,
+                traffic exposure, and weather observations.
+            </p>
+
+            <p class="research-period">
+                2016–2025 · 1.73M crash records · 231 roadway corridors
+            </p>
+
+            <div class="research-takeaway">
+                <strong>2.27×</strong>
+                <span>FM 1093's estimated rear-end crash rate relative
+                to the pooled mainlane network rate.</span>
             </div>
-            <p class="gallery-note">Contract residuals are descriptive; Baylor's scenario is conditional, not a causal estimate.</p>
+
+            <div class="research-gallery">
+                <figure>
+                    <a href="/images/houston-traffic-risk-analysis/weekly_rear_end_patterns.png"
+                       target="_blank" rel="noopener noreferrer"
+                       data-chart-preview>
+                        <span class="expand-chart" aria-hidden="true">⤢</span>
+                        <img
+                            src="/images/houston-traffic-risk-analysis/weekly_rear_end_patterns.png"
+                            alt="Weekly rear-end crash frequency across Houston mainlane corridors"
+                            loading="lazy" decoding="async"
+                        />
+                    </a>
+                    <figcaption>Weekly crash frequency · Click to enlarge</figcaption>
+                </figure>
+            </div>
+
+            <div class="tags">
+                <span>Geospatial Analytics</span>
+                <span>Empirical Bayes</span>
+                <span>Machine Learning</span>
+            </div>
+
+            <div class="houston-links">
+                <a class="project-link"
+                   href="/projects/houston-traffic-risk-analysis/">
+                    Explore the research & interactive map →
+                </a>
+                <a class="project-link"
+                   href="https://github.com/jmkauffman8/houston-traffic-risk-analysis"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+            </div>
         </article>
 
         <!-- Professional experience -->
@@ -190,20 +202,50 @@ const big12Project = `${github}/big12-midrange-analysis`;
             </div>
         </article>
 
-        <!-- Future research -->
-        <article class="card exploring">
-            <p class="eyebrow">05 / Currently exploring</p>
-
-            <h2>Houston, through data.</h2>
-
-            <p>
-                Using publicly available data to better
-                understand the city I call home.
-            </p>
-
-            <span class="small-note">
-                A research idea / 2026
-            </span>
+        <!-- Sports research -->
+        <article class="card sports">
+            <p class="eyebrow">05 / Sports research</p>
+            <h2>Exploring sports through data.</h2>
+            <div class="research-projects">
+                <section class="research-project nba-research">
+                    <div class="research-copy">
+                        <h3>The economics of NBA representation.</h3>
+                        <p class="project-description">Estimating NBA contract value using machine learning and evaluating agent performance relative to market expectations.</p>
+                        <p class="research-period">2021–2026 · 750 valuations · 33 agents · 15 agencies</p>
+                        <p class="research-takeaway"><strong>+$1.92M</strong><span>Average annual salary above model expectations for Aaron Mintz's listed portfolio.</span></p>
+                        <div class="tags"><span>XGBoost</span><span>Empirical Bayes</span><span>Sports Economics</span></div>
+                        <a class="project-link" href={nbaProject} target="_blank" rel="noopener noreferrer">Explore the research ↗</a>
+                    </div>
+                    <div class="research-gallery">
+                        <figure>
+                            <a href="/images/nba-agent-efficiency/expanded_agent_salary_leaderboard.png" target="_blank" rel="noopener noreferrer" data-chart-preview>
+                                <span class="expand-chart" aria-hidden="true">⤢</span>
+                                <img src="/images/nba-agent-efficiency/expanded_agent_salary_leaderboard.png" alt="NBA agent salary leaderboard" loading="lazy" decoding="async" />
+                            </a>
+                            <figcaption>Agent salary premiums · Click to enlarge</figcaption>
+                        </figure>
+                    </div>
+                </section>
+                <section class="research-project">
+                    <div class="research-copy">
+                        <h3>Rethinking the midrange in college basketball.</h3>
+                        <p class="project-description">Examining Big 12 shot efficiency, selection bias, and counterfactual shot selection to understand the value of the midrange.</p>
+                        <p class="research-takeaway"><strong>+1.41–1.55</strong><span>Modeled field goal points per eligible Baylor game under a constrained shot-reallocation scenario.</span></p>
+                        <div class="tags"><span>Statistical Inference</span><span>Optimization</span></div>
+                        <a class="project-link" href={big12Project} target="_blank" rel="noopener noreferrer">Explore the research ↗</a>
+                    </div>
+                    <div class="research-gallery">
+                        <figure>
+                            <a href="/images/big12-midrange-analysis/03_baylor_scenario.png" target="_blank" rel="noopener noreferrer" data-chart-preview>
+                                <span class="expand-chart" aria-hidden="true">⤢</span>
+                                <img src="/images/big12-midrange-analysis/03_baylor_scenario.png" alt="Baylor observed versus hypothetical shot mix and sensitivity to harder replacement shots" loading="lazy" decoding="async" />
+                            </a>
+                            <figcaption>Baylor counterfactual shot selection · Click to enlarge</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </div>
+            <p class="gallery-note">Contract residuals are descriptive; Baylor's scenario is conditional, not a causal estimate.</p>
         </article>
 
         <!-- Personal interests -->
@@ -715,4 +757,80 @@ const big12Project = `${github}/big12-midrange-analysis`;
         .research-project .research-gallery a { height: auto; min-height: 160px; max-height: 240px; }
         .research-project .research-gallery img { height: auto; max-height: 230px; }
     }
+
+    .bento-grid {
+        grid-template-areas:
+            "featured featured experience"
+            "education sports sports"
+            "personal sports sports";
+    }
+
+    .featured { grid-area: featured; }
+    .experience { grid-area: experience; }
+    .education { grid-area: education; }
+    .personal { grid-area: personal; }
+
+    .sports {
+        grid-area: sports;
+        background: var(--sage);
+        border-color: transparent;
+        color: var(--forest);
+    }
+
+    .sports .eyebrow,
+    .sports .research-period,
+    .sports .gallery-note,
+    .sports figcaption,
+    .sports .research-takeaway span {
+        color: #596354;
+    }
+
+    .sports .project-description {
+        color: #465446;
+    }
+
+    .sports .research-takeaway strong {
+        color: #263c32;
+    }
+
+    .sports .tags span {
+        color: #465446;
+        border-color: rgba(38, 60, 50, .20);
+    }
+
+    .sports .research-project + .research-project {
+        border-color: rgba(38, 60, 50, .18);
+    }
+
+    .sports .research-gallery a {
+        border-color: rgba(38, 60, 50, .15);
+    }
+
+    .houston-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+    }
+
+    @media (max-width: 900px) {
+        .bento-grid {
+            grid-template-areas:
+                "featured featured"
+                "experience education"
+                "sports sports"
+                "personal personal";
+        }
+    }
+
+    @media (max-width: 600px) {
+        .bento-grid {
+            grid-template-areas:
+                "featured"
+                "experience"
+                "education"
+                "sports"
+                "personal";
+        }
+    }
+
 </style>
