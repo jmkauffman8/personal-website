@@ -312,6 +312,7 @@ const big12Project = `${github}/big12-midrange-analysis`;
     }
 </script>
 
+
 <style>
     /* Introduction */
 
@@ -832,5 +833,24 @@ const big12Project = `${github}/big12-midrange-analysis`;
                 "personal";
         }
     }
+/* Improve sports research readability on mobile */
+@media (max-width: 600px) {
+    .sports .eyebrow,
+    .sports .project-description,
+    .sports .research-takeaway span,
+    .sports .research-period,
+    .sports .research-gallery figcaption,
+    .sports .gallery-note,
+    .sports .tags span {
+        color: var(--forest);
+        opacity: 1;
+        font-weight: 500;
+    }
 
+    .sports .research-takeaway strong,
+    .sports .project-link {
+        color: var(--forest);
+        font-weight: 600;
+    }
+}
 </style>
